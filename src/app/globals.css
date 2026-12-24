@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-panel: var(--panel);
+  --color-borde: var(--borde);
+  --color-texto: var(--texto);
+  --color-tenue: var(--tenue);
+  --color-acento: var(--acento);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-alerta: var(--alerta);
+  --color-ingreso: var(--ingreso);
+  --color-gasto: var(--gasto);
+}
+
+/* light-dark() elige según color-scheme: el sistema por defecto, o el tema de Ajustes. */
+:root {
+  color-scheme: light dark;
+  --fondo: light-dark(#f4f6f4, #101513);
+  --panel: light-dark(#ffffff, #1a211f);
+  --borde: light-dark(#d5ddd8, #313c38);
+  --texto: light-dark(#16211d, #e9f0ed);
+  --tenue: light-dark(#53625c, #a2b2ab);
+  --acento: light-dark(#0b6150, #74d3b9);
+  --sobre-acento: light-dark(#ffffff, #101513);
+  --alerta: light-dark(#b42318, #ff8a7d);
+  --ingreso: light-dark(#0b8468, #2fa587);
+  --gasto: light-dark(#d2601a, #dd7a3c);
+}
+:root[data-tema='claro'] {
+  color-scheme: light;
+}
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+@utility campo {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto);
+  padding: 0.625rem 0.75rem;
+  /* 16px: iOS hace zoom en campos con letra más chica. */
+  font-size: 1rem;
+}
+
+@utility tarjeta {
+  border-radius: 0.75rem;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+}
+
+@utility boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border-radius: 0.5rem;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+@utility boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto);
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  &:disabled {
+    opacity: 0.6;
+  }
+}
